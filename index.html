@@ -52,6 +52,41 @@
       100% { background-position: 0% 50%; }
     }
 
+    /* Floating Music Toggle Pill */
+    .music-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--pink-dark);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255, 126, 179, 0.2);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-pill:hover {
+      transform: translateY(-1px);
+      background: var(--pink-soft);
+    }
+
+    .music-pill.playing {
+      background: var(--pink-main);
+      border-color: var(--pink-main);
+      color: #ffffff;
+    }
+
     /* Main Glass Card */
     .card {
       width: 100%;
@@ -289,6 +324,14 @@
 </head>
 <body>
 
+  <!-- === EDIT BGM FILE PATH OR DIRECT AUDIO URL HERE === -->
+  <audio id="bgm" src="./bgm.mp3" loop preload="auto"></audio>
+
+  <button id="musicBtn" class="music-pill" type="button" aria-label="Toggle background music">
+    <i id="musicIcon" class="fa-solid fa-volume-xmark"></i>
+    <span id="musicLabel">bgm: off (tap page)</span>
+  </button>
+
   <main class="card">
     <!-- 1. AVATAR & STATUS (Replace src with your own image URL or filename in your repo!) -->
     <div class="avatar-wrap">
@@ -349,11 +392,10 @@
       <a class="social-link" href="https://github.com/lunlunlunsahur777" target="_blank" title="GitHub">
         <i class="fa-brands fa-github"></i>
       </a>
-      <!-- Replace 'your_discord_handle' inside copyDiscord() below! -->
       <a class="social-link" href="#" onclick="copyDiscord('justneu.m3u'); return false;" title="Copy Discord Handle">
         <i class="fa-brands fa-discord"></i>
       </a>
-      <a class="social-link" href="https://youtube.com" target="https://www.youtube.com/@nuneunop" title="YouTube">
+      <a class="social-link" href="https://www.youtube.com/@nuneunop" target="_blank" title="YouTube">
         <i class="fa-brands fa-youtube"></i>
       </a>
       <a class="social-link" href="https://music.apple.com/profile/lunlunlunsahur777" target="_blank" title="Apple Music">
@@ -365,6 +407,53 @@
   <div id="toast" class="toast">Copied Discord username! ♡</div>
 
   <script>
+    const  = document.getElementById('bgm');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+
+    // Keep volume gentle so it doesn't blow out anyone's IEMs
+    bgm.volume = 0.25;
+    let userPaused = false;
+
+    function syncMusicUI() {
+      const isPlaying = !bgm.paused;
+      musicBtn.classList.toggle('playing', isPlaying);
+      musicIcon.className = isPlaying ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+      musicLabel.textContent = isPlaying ? 'bgm: on' : 'bgm: off';
+    }
+
+    async function tryPlayBgm() {
+      if (userPaused) return;
+      try {
+        await bgm.play();
+        syncMusicUI();
+      } catch (_) {
+        // Autoplay blocked until the visitor interacts with the page
+        syncMusicUI();
+      }
+    }
+
+    musicBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (bgm.paused) {
+        userPaused = false;
+        await tryPlayBgm();
+      } else {
+        userPaused = true;
+        bgm.pause();
+        syncMusicUI();
+      }
+    });
+
+    // Attempt autoplay on load, then start smoothly on first tap/click if blocked
+    window.addEventListener('DOMContentLoaded', tryPlayBgm);
+    document.addEventListener('pointerdown', () => {
+      if (bgm.paused && !userPaused) {
+        tryPlayBgm();
+      }
+    }, { once: true });
+
     function copyDiscord(username) {
       navigator.clipboard.writeText(username);
       const toast = document.getElementById('toast');
