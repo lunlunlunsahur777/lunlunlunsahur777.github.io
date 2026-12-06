@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>neu // 聖奈</title>
+  <!-- Google Fonts: Quicksand & JetBrains Mono for that cute + techy vibe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Social Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      /* === EDIT COLORS HERE IF YOU CHANGE YOUR MOOD LATER === */
+      --bg-gradient-1: #ffd6e7;
+      --bg-gradient-2: #ffeef5;
+      --bg-gradient-3: #f3d9fa;
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --card-border: rgba(255, 182, 213, 0.65);
+      --pink-main: #ff7eb3;
+      --pink-dark: #d64584;
+      --pink-soft: #ffe3ef;
+      --text-main: #593a47;
+      --text-muted: #8c6676;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3));
+      background-size: 300% 300%;
+      animation: gradientShift 12s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Main Glass Card */
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--card-border);
+      border-radius: 28px;
+      padding: 32px 26px;
+      box-shadow: 0 18px 40px rgba(255, 126, 179, 0.18);
+      text-align: center;
+      position: relative;
+      animation: floatIn 0.7s ease-out;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cute Top Corner Sparkles */
+    .card::before {
+      content: "✦ ˚ ₊‧";
+      position: absolute;
+      top: 14px;
+      left: 20px;
+      font-size: 0.85rem;
+      color: var(--pink-main);
+      letter-spacing: 2px;
+    }
+
+    .card::after {
+      content: "‧₊˚ ✦";
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      font-size: 0.85rem;
+      color: var(--pink-main);
+      letter-spacing: 2px;
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 6px auto 14px;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(255, 126, 179, 0.35);
+      background-color: var(--pink-soft);
+    }
+
+    .status-pill {
+      position: absolute;
+      bottom: -4px;
+      right: -8px;
+      background: #ffffff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      box-shadow: 0 4px 10px rgba(255, 126, 179, 0.2);
+    }
+
+    /* Name & Tagline */
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .sub-info {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .tagline {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+      margin: 18px 0;
+    }
+
+    /* Interest Tags */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--pink-dark);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .tag {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      border: 1px solid rgba(255, 126, 179, 0.35);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+      background: #ffd1e6;
+    }
+
+    /* Project Cards */
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .project-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink-main);
+      box-shadow: 0 8px 18px rgba(255, 126, 179, 0.2);
+    }
+
+    .project-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--pink-dark);
+    }
+
+    .project-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .project-arrow {
+      color: var(--pink-main);
+      font-size: 0.9rem;
+    }
+
+    /* Social Icons Row */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink-dark);
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-link:hover {
+      background: var(--pink-main);
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 14px rgba(255, 126, 179, 0.35);
+    }
+
+    /* Discord Copy Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      background: var(--pink-dark);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <!-- 1. AVATAR & STATUS (Replace src with your own image URL or filename in your repo!) -->
+    <div class="avatar-wrap">
+      <img 
+        class="avatar" 
+        src="https://avatars.githubusercontent.com/u/9919?v=4" 
+        alt="neu avatar" 
+      />
+      <span class="status-pill">🌸 vibing</span>
+    </div>
+
+    <!-- 2. NAME & QUICK INFO -->
+    <h1>neu // 聖奈 // luna</h1>
+    <div class="sub-info">16 • he/him • TH 🇹🇭</div>
+    <p class="tagline">
+      making noise pollutions in FL Studio, fucking around with Python &amp; audio gear, and surviving life one train ride at a time ✦
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- 3. LANGUAGES & INTERESTS -->
+    <div class="section-label">languages &amp; hyperfixations</div>
+    <div class="tags">
+      <span class="tag">EN / TH</span>
+      <span class="tag">日本語 (learning) (not even n5 please be kind RAHSFHFG)</span>
+      <span class="tag">中文 (survived China once)</span>
+      <span class="tag">FL Studio &amp; J-Core</span>
+      <span class="tag">IEMs &amp; Audio</span>
+      <span class="tag">Trains &amp; Aviation</span>
+      <span class="tag">WuWa</span>
+      <span class="tag">Assetto Corsa</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 4. FEATURED PROJECTS -->
+    <div class="section-label">stuff i built</div>
+    <div class="projects">
+      <a class="project-btn" href="https://github.com/lunlunlunsahur777/ezBooru" target="_blank">
+        <div>
+          <div class="project-title">ezBooru</div>
+          <div class="project-desc">Desktop Booru client built in Python</div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
+      </a>
+
+      <a class="project-btn" href="https://github.com/lunlunlunsahur777/StaySafeDiscordBot" target="_blank">
+        <div>
+          <div class="project-title">StaySafeBot</div>
+          <div class="project-desc">Gemini-powered Discord bot</div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
+      </a>
+    </div>
+
+    <!-- 5. SOCIALS (Click Discord icon to copy your handle!) -->
+    <div class="socials">
+      <a class="social-link" href="https://github.com/lunlunlunsahur777" target="_blank" title="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <!-- Replace 'your_discord_handle' inside copyDiscord() below! -->
+      <a class="social-link" href="#" onclick="copyDiscord('justneu.m3u'); return false;" title="Copy Discord Handle">
+        <i class="fa-brands fa-discord"></i>
+      </a>
+      <a class="social-link" href="https://youtube.com" target="https://www.youtube.com/@nuneunok" title="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
+      <a class="social-link" href="https://music.apple.com/profile/lunlunlunsahur777" target="_blank" title="Apple Music">
+        <i class="fa-solid fa-music"></i>
+      </a>
+    </div>
+  </main>
+
+  <div id="toast" class="toast">Copied Discord username! ♡</div>
+
+  <script>
+    function copyDiscord(username) {
+      navigator.clipboard.writeText(username);
+      const toast = document.getElementById('toast');
+      toast.textContent = `Copied @${username}! ♡`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
+
+</body>
+</html>
