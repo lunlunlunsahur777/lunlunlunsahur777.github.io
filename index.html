@@ -272,6 +272,31 @@
       font-size: 0.9rem;
     }
 
+    /* DNI Box */
+    .dni-box {
+      background: rgba(255, 227, 239, 0.65);
+      border: 1.5px solid rgba(214, 69, 132, 0.35);
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+
+    .dni-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .dni-list li::before {
+      content: "♡ ";
+      color: var(--pink-dark);
+      font-weight: 700;
+    }
+
     /* Social Icons Row */
     .socials {
       display: flex;
@@ -387,7 +412,21 @@
       </a>
     </div>
 
-    <!-- 5. SOCIALS (Click Discord icon to copy your handle!) -->
+    <div class="divider"></div>
+
+    <!-- 5. DNI (DO NOT INTERACT) -->
+    <div class="section-label">dni (do not interact)</div>
+    <div class="dni-box">
+      <ul class="dni-list">
+        <!-- === EDIT DNI ITEMS HERE (copy/paste an <li> line to add more) === -->
+        <li>racist, sexist, homophobic, transphobic, or general bigots</li>
+        <li>bullies or people who make fun of disabilities or Tourette's</li>
+        <li>people who make fun of or judge my personality / interests</li>
+        <li>basic DNI stuff (if you're weird/mean, keep scrolling)</li>
+      </ul>
+    </div>
+
+    <!-- 6. SOCIALS (Click Discord icon to copy your handle!) -->
     <div class="socials">
       <a class="social-link" href="https://github.com/lunlunlunsahur777" target="_blank" title="GitHub">
         <i class="fa-brands fa-github"></i>
