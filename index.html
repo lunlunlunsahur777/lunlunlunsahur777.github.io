@@ -22,6 +22,8 @@
       --gold-light: #e5d2a4;
       --gold-tint: rgba(184, 146, 70, 0.12);
       --azure: #228be6;
+      --azure-border: rgba(34, 139, 230, 0.28);
+      --azure-bg: #f3f9ff;
       --azure-tint: rgba(34, 139, 230, 0.10);
       --ink-main: #1d2433;
       --ink-sub: #5b667d;
@@ -324,6 +326,32 @@
       font-size: 0.82rem;
     }
 
+    /* BYF Box */
+    .byf-box {
+      background: var(--azure-bg);
+      border: 1px solid var(--azure-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    .byf-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ink-main);
+      font-weight: 500;
+    }
+
+    .byf-list li::before {
+      content: "✦ ";
+      color: var(--azure);
+      font-size: 0.75rem;
+    }
+
     /* DNI Box */
     .dni-box {
       background: var(--danger-bg);
@@ -459,8 +487,8 @@
       making noise pollutions in FL Studio, fucking around with Python &amp; audio gear, and surviving life one train ride at a time &lt;3
     </p>
 
-    <!-- 2. LANGUAGES & HYPERFIXATIONS -->
-    <div class="divider"><span class="divider-title">Languages &amp; Hyperfixations</span></div>
+    <!-- 2. LANGUAGES & INTERESTS -->
+    <div class="divider"><span class="divider-title">Languages &amp; Interests</span></div>
     <div class="tags">
       <span class="tag">EN / TH</span>
       <span class="tag">日本語 (learning) (not even n5 please be kind RAHSFHFG)</span>
@@ -468,6 +496,11 @@
       <span class="tag">FL Studio</span>
       <span class="tag">J-Core</span>
       <span class="tag">HARDCORE TANO*C</span>
+      <span class="tag">Moe Shop</span>
+      <span class="tag">Future Funk</span>
+      <span class="tag">Electronic Music</span>
+      <span class="tag">City Pop</span>
+      <span class="tag">Mandopop</span>
       <span class="tag">IEMs</span>
       <span class="tag">Audio</span>
       <span class="tag">Trains</span>
@@ -496,20 +529,50 @@
         </div>
         <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
       </a>
+
+      <a class="project-btn" href="https://github.com/lunlunlunsahur777/Hand-mouse" target="_blank">
+        <span class="project-index">03</span>
+        <div class="project-info">
+          <div class="project-title">Hand-mouse</div>
+          <div class="project-desc">Hand-tracking cursor &amp; gesture control utility</div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
+      </a>
+
+      <a class="project-btn" href="https://github.com/lunlunlunsahur777/ezymusicbot" target="_blank">
+        <span class="project-index">04</span>
+        <div class="project-info">
+          <div class="project-title">ezymusicbot</div>
+          <div class="project-desc">Silly Discord music bot (i made this at 3am don't judge)</div>
+        </div>
+        <i class="fa-solid fa-arrow-up-right-from-square project-arrow"></i>
+      </a>
     </div>
 
-    <!-- 4. DNI -->
+    <!-- 4. BYF -->
+    <div class="divider"><span class="divider-title">Before You Follow</span></div>
+    <div class="byf-box">
+      <ul class="byf-list">
+        <li>i have Tourette's</li>
+        <li>i yap a lot and send random vids about trains &amp; WuWa</li>
+        <li>i'm pretty shy at first, but i don't bite! be kind to me and i'll be kind to you</li>
+        <li>mostly busy with school, so replies might be a bit slow sometimes</li>
+      </ul>
+    </div>
+
+    <!-- 5. DNI -->
     <div class="divider"><span class="divider-title">Do Not Interact</span></div>
     <div class="dni-box">
       <ul class="dni-list">
         <li>anyone looking to fuck, ERP, or sexually harass me (instant block)</li>
+        <li>ragebaiters or people just trying to start drama</li>
         <li>racist, sexist, homophobic, transphobic, or general bigots</li>
         <li>bullies or people who make fun of disabilities or Tourette's</li>
         <li>people who make fun of or judge my personality / interests</li>
       </ul>
     </div>
 
-    <!-- 5. FOOTER LINKS -->
+    <!-- 6. FOOTER LINKS -->
     <div class="socials">
       <span class="social-hint">discord: @justneu.m3u</span>
       <div class="social-icons">
